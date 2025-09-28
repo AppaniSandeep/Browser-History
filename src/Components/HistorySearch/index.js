@@ -1,5 +1,7 @@
 import {Component} from 'react'
 
+import './index.css'
+
 import HistoryItem from '../HistoryItem'
 
 const initialHistoryList = [
@@ -79,6 +81,7 @@ const initialHistoryList = [
 
 class HistorySearch extends Component {
   state = {searchInput: '', historyDetailsList: initialHistoryList}
+
   onChangeSearchInput = event => {
     this.setState({
       searchInput: event.target.value,
@@ -86,14 +89,14 @@ class HistorySearch extends Component {
   }
 
   deleteItem = id => {
-      const {historyDetailsList} = this.state
-      const filteredHistoryDetailsList = historyDetailsList.filter(
-        each => each.id !== id,
-      )
-      this.setState({
-        historyDetailsList: filteredHistoryDetailsList,
-      })
-    }
+    const {historyDetailsList} = this.state
+    const filteredHistoryDetailsList = historyDetailsList.filter(
+      each => each.id !== id,
+    )
+    this.setState({
+      historyDetailsList: filteredHistoryDetailsList,
+    })
+  }
 
   render() {
     const {searchInput, historyDetailsList} = this.state
@@ -102,29 +105,49 @@ class HistorySearch extends Component {
       each.title.includes(searchInput),
     )
     return (
-      <div>
-        <img
-          src="https://assets.ccbp.in/frontend/react-js/history-website-logo-img.png"
-          alt="app logo"
-        />
-        <img
-          src="https://assets.ccbp.in/frontend/react-js/search-img.png"
-          alt="search"
-        />
-        <input
-          type="search"
-          onChange={this.onChangeSearchInput}
-          value={searchInput}
-        />
-        <ul>
-          {searchResult.map(each => (
-            <HistoryItem
-              historyDetails={each}
-              key={each.id}
-              deleteItem={this.deleteItem}
+      <div className="bg-container">
+        <div className="searchbar-container">
+          <img
+            className="history-logo"
+            src="https://assets.ccbp.in/frontend/react-js/history-website-logo-img.png"
+            alt="app logo"
+          />
+          <div className="searchbar-card">
+            <div className="search-icon-card">
+              <img
+                className="search-icon"
+                src="https://assets.ccbp.in/frontend/react-js/search-img.png"
+                alt="search"
+              />
+            </div>
+            <input
+              className="search-input"
+              type="search"
+              placeholder="Search history"
+              onChange={this.onChangeSearchInput}
+              value={searchInput}
             />
-          ))}
-        </ul>
+          </div>
+        </div>
+        <div className="search-item-list-container">
+          {searchResult.length === 0 ? (
+            <div className="emptyview-container">
+              <p className="emptyview-description">
+                There is no history to show
+              </p>
+            </div>
+          ) : (
+            <ul className="search-items-list">
+              {searchResult.map(each => (
+                <HistoryItem
+                  historyDetails={each}
+                  key={each.id}
+                  deleteItem={this.deleteItem}
+                />
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
     )
   }

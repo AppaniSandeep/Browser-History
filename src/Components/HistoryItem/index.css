@@ -1,0 +1,138 @@
+@media screen and (max-width: 767px) {
+  .list-item {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .middle-content-delete-icon-container {
+    display: flex;
+  }
+
+  .middle-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-grow: 1;
+    gap: 10px;
+  }
+
+  .time-accessed {
+    font-size: 14px;
+    color: #475569;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .logo-title-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo {
+    height: 30px;
+    width: 30px;
+  }
+
+  .title-url-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .title {
+    font-size: 16px;
+    font-weight: 500;
+    color: #475569;
+    margin-bottom: 2px;
+  }
+
+  .url {
+    font-size: 14px;
+    color: #64748b;
+    margin-top: 1px;
+  }
+
+  .button {
+    background: transparent;
+    border: none;
+    padding: 5px;
+  }
+
+  .delete-icon {
+    height: 20px;
+    width: 20px;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .list-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #e0e0e0;
+    gap: 20px;
+  }
+
+  .middle-content-delete-icon-container {
+    display: flex;
+    width: 100%;
+  }
+
+  .time-accessed {
+    font-size: 16px;
+    color: #475569;
+    white-space: nowrap;
+    margin: 0;
+  }
+
+  .middle-content {
+    display: flex;
+    align-items: center;
+    flex-grow: 1; /* 👈 expands between time and delete icon */
+    gap: 10px;
+  }
+
+  .logo-title-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo {
+    height: 25px;
+    width: 25px;
+  }
+
+  .title-url-card {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .title {
+    font-size: 18px;
+    font-weight: 500;
+    color: #475569;
+  }
+
+  .url {
+    font-size: 16px;
+    color: #64748b;
+  }
+
+  .button {
+    background: transparent;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+    align-self: center;
+  }
+
+  .delete-icon {
+    height: 20px;
+    width: 20px;
+  }
+}
